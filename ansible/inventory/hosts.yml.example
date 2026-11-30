@@ -1,7 +1,7 @@
 ---
 # Скопируйте в inventory/hosts.yml.
 # Первый прогон: ansible_port: 22, ansible_user: root.
-# После ssh_hardening смените на свой порт и пользователя.
+# После первого прогона укажите свой порт и пользователя — их задаёт роль dauxdu.roles.set_ssh.
 all:
   children:
     inode:

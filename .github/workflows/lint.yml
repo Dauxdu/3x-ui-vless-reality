@@ -1,0 +1,28 @@
+---
+name: lint
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Установить ansible-lint и yamllint
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install ansible-lint==26.11.0 yamllint==1.38.0
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Установить коллекции
+        run: ansible-galaxy collection install -r ansible/requirements.yml
+
+      - name: Линт (инвентарь — из примеров)
+        run: |
+          cp ansible/inventory/hosts.yml.example ansible/inventory/hosts.yml
+          cp ansible/inventory/group_vars/all.yml.example ansible/inventory/group_vars/all.yml
+          make check

@@ -1,5 +1,5 @@
-# Скопируйте в inventory/group_vars/all.yml и замените значения на свои.
 ---
+# Скопируйте в inventory/group_vars/all.yml и замените значения на свои.
 # Global
 ssh_port: 22222
 
@@ -11,11 +11,6 @@ set_users_accounts:
   - name: admin
     groups: [sudo]
     ssh_public_key: "ssh-ed25519 AAAA..."
-
-set_packages_apt:
-  - curl
-  - nginx
-  - certbot
 
 set_ufw_rules_allow:
   - { port: "{{ ssh_port }}", proto: tcp, comment: "SSH" }
@@ -29,5 +24,9 @@ set_ssh_options:
   PubkeyAuthentication: "yes"
   PermitEmptyPasswords: "no"
 
+set_unattended_upgrades_reboot: false
+set_unattended_upgrades_reboot_time: "03:00"
+
+# oNode: сайт-заглушка и сертификат Let's Encrypt
 deploy_nginx_domain: site.example.com
 deploy_nginx_acme_email: mail@example.com
