@@ -3,6 +3,7 @@
 
   var dict = {
     ru: {
+      siteName: "inchange",
       badge: "Скоро",
       h1a: "Один мессенджер",
       h1b: "для жизни и работы",
@@ -19,6 +20,7 @@
       home: "На главную",
     },
     en: {
+      siteName: "inchange",
       badge: "Coming soon",
       h1a: "One messenger",
       h1b: "for life and work",
