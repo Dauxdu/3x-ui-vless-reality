@@ -6,12 +6,10 @@
     mode: preserve
   notify: Перезагрузить nginx
 
-- name: Render vhost
-  ansible.builtin.template:
-    src: nginx-site.conf.j2
-    dest: "{{ deploy_nginx_site_conf }}"
-    mode: "0644"
-  notify: Перезагрузить nginx
+- name: Render vhost using the existing certificate if available
+  ansible.builtin.import_tasks: vhost.yml
+  vars:
+    deploy_nginx_tls_enabled: "{{ deploy_nginx_has_certificate }}"
 
 - name: Ensure nginx is running and enabled
   ansible.builtin.systemd_service:

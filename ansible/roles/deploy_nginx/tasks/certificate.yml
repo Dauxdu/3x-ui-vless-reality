@@ -9,17 +9,15 @@
   changed_when: >-
     not (deploy_nginx_certbot_result.stdout ~ deploy_nginx_certbot_result.stderr
     is search('not yet due for renewal|Keeping the existing certificate'))
-
-- name: Enable TLS in vhost
-  ansible.builtin.set_fact:
-    deploy_nginx_tls_enabled: true
-
-- name: Render vhost with TLS
-  ansible.builtin.template:
-    src: nginx-site.conf.j2
-    dest: "{{ deploy_nginx_site_conf }}"
-    mode: "0644"
   notify: Перезагрузить nginx
+
+- name: Enable TLS after the first certificate issuance
+  ansible.builtin.import_tasks: vhost.yml
+  vars:
+    deploy_nginx_tls_enabled: true
+  when:
+    - not deploy_nginx_has_certificate
+    - not ansible_check_mode
 
 - name: Apply final nginx config
   ansible.builtin.meta: flush_handlers

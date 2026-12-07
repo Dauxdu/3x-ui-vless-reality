@@ -9,6 +9,20 @@
         type: str
         required: true
 
-- name: Disable TLS until certificate exists
+- name: Check existing TLS certificate and private key
+  ansible.builtin.stat:
+    path: "{{ deploy_nginx_cert_dir }}/{{ item }}"
+    follow: true
+    get_attributes: false
+    get_checksum: false
+    get_mime: false
+  loop:
+    - fullchain.pem
+    - privkey.pem
+  register: deploy_nginx_cert_files
+
+- name: Determine whether an existing TLS configuration can be used
   ansible.builtin.set_fact:
-    deploy_nginx_tls_enabled: false
+    deploy_nginx_has_certificate: >-
+      {{ (deploy_nginx_cert_files.results | selectattr('stat.exists') | selectattr('stat.isreg') | list | length)
+         == (deploy_nginx_cert_files.results | length) }}

@@ -1,0 +1,7 @@
+---
+- name: Render nginx vhost
+  ansible.builtin.template:
+    src: nginx-site.conf.j2
+    dest: "{{ deploy_nginx_site_conf }}"
+    mode: "0644"
+  notify: Перезагрузить nginx

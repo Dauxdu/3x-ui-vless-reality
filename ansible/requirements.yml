@@ -6,4 +6,4 @@ collections:
     version: 2.2.2
   - name: https://github.com/Dauxdu/ansible
     type: git
-    version: main
+    version: 8e8082bc8c75ac29d86fb1d1c65bf878995262c2

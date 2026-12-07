@@ -3,15 +3,19 @@
   ansible.builtin.get_url:
     url: "{{ deploy_3x_ui_options.install_script_url }}"
     dest: "{{ deploy_3x_ui_options.installer_path }}"
+    checksum: "sha256:{{ deploy_3x_ui_installer_sha256 }}"
+    owner: root
+    group: root
     mode: "0755"
 
 - name: Run 3x-ui installer
   ansible.builtin.command:
-    cmd: "{{ deploy_3x_ui_options.installer_path }}"
+    argv:
+      - "{{ deploy_3x_ui_options.installer_path }}"
+      - "{{ deploy_3x_ui_version }}"
+    creates: "{{ deploy_3x_ui_options.install_creates }}"
   environment:
     XUI_NONINTERACTIVE: "1"
-  args:
-    creates: "{{ deploy_3x_ui_options.install_creates }}"
 
 - name: Ensure x-ui panel is running and enabled
   ansible.builtin.systemd_service:

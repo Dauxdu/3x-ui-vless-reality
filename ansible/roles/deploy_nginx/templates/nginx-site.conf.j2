@@ -11,8 +11,8 @@ server {
     root {{ deploy_nginx_webroot }};
     index index.html;
 
-    ssl_certificate /etc/letsencrypt/live/{{ deploy_nginx_domain }}/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/{{ deploy_nginx_domain }}/privkey.pem;
+    ssl_certificate {{ deploy_nginx_cert_dir }}/fullchain.pem;
+    ssl_certificate_key {{ deploy_nginx_cert_dir }}/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
 }
 {% endif %}
